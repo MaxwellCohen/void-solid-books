@@ -3,9 +3,9 @@ import { defineConfig } from "void/config";
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||((t==="system"||!t)&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 export default defineConfig({
-  // Serve the production build with Node (`node dist/ssr/index.js`) instead of
-  // the default Cloudflare Workers target.
-  target: "node",
+  // Default Void target: Cloudflare Workers, deployed with `void deploy`.
+  cloudflare: { name: "void-solid-books" },
+  worker: { compatibility_date: "2026-11-01", compatibility_flags: ["nodejs_compat"] },
   head: {
     title: "Solid Books",
     titleTemplate: "%s · Void Solid Books",

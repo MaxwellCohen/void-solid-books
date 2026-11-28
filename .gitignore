@@ -6,3 +6,6 @@ dist
 .DS_Store
 feature-tests/.output
 .void-wrangler.jsonc
+.cloudflare/
+.void/
+.wrangler/

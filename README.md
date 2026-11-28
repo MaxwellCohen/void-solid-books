@@ -1,5 +1,7 @@
 # void-solid-books
 
+> `main` now builds for Cloudflare Workers (the Void default) and deploys with `void deploy`; see [Deploy](#deploy). Notes below about `target: "node"` and `npm start` describe the earlier local Node build.
+
 The Books demo ported to [Void](https://void.cloud) 1.12.2 Pages mode with Solid (`@void/solid`, solid-js 1.9).
 Markup, styles, data layer and preview catalog are copied from `../solid-books` (SolidStart).
 
@@ -31,3 +33,10 @@ file other than `.env` exists ("void/env supports one local file: .env"). Copy i
 - `void.config.ts` uses `target: "node"` so the production build runs locally with `node dist/ssr/index.js`.
 - `middleware/01.public-files.ts` serves `public/` files such as `/favicon.ico` first. With the node target,
   the root `pages/[id]` route otherwise matches them and returns 404.
+
+## Deploy
+
+`main` deploys to Cloudflare Workers at https://void-solid-books.to-email-max.workers.dev with
+`void deploy` from `.github/workflows/void-deploy.yml` on every push. The workflow needs the
+`CLOUDFLARE_API_TOKEN` and `POSTGRES_URL` secrets and the `CLOUDFLARE_ACCOUNT_ID` variable.
+`POSTGRES_URL` is stored as a Worker secret; without it the app shows the preview catalog.
