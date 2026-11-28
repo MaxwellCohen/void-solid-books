@@ -1,0 +1,99 @@
+{
+  "framework": "void-solid",
+  "repo": "void-solid-books",
+  "commit": "31c0cd39d3ddabe7e60e17291ab3cc046a5d06c1",
+  "ranAt": "2026-11-28T17:53:28.056Z",
+  "results": {
+    "css-inlining": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "Vite `?inline` CSS import rendered into <style innerHTML> in the page (Void has no CSS-inlining option; `?inline` is a Vite feature Void does not document) - https://vite.dev/guide/features#disabling-css-injection-into-the-page , https://void.cloud/guide/pages-routing/overview",
+      "evidence": "inline <style> holds the route CSS (67 bytes); no <link rel=stylesheet> carries it (0 stylesheet links on page); inline rule applied (border rgb(220, 38, 38))",
+      "test": "feature-tests/css-inlining.spec.ts"
+    },
+    "font-optimization": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "@fontsource/geist (self-hosted @font-face, font-display: swap) + preload link from Void head() using a Vite `?url` import; Void has no font API - https://fontsource.org/docs/getting-started/install , https://void.cloud/guide/pages-routing/head",
+      "evidence": "no request to fonts.googleapis.com / fonts.gstatic.com; font files self-hosted (/assets/geist-latin-400-normal-B40WzpMT.woff2); @font-face with font-display: swap (5 rules); <link rel=preload as=font> points at the @font-face file (/assets/geist-latin-400-normal-B40WzpMT.woff2); document.fonts.check('16px Geist') is true",
+      "test": "feature-tests/font-optimization.spec.ts"
+    },
+    "image-pipeline": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "vite-imagetools query imports (`?w=480;960;1440&format=avif&as=srcset`) on a plain <img> with width/height/loading; Void has no image API - https://github.com/JonasKruckenberg/imagetools/tree/main/packages/vite",
+      "evidence": "srcset has 3 widths (480w, 960w, 1440w); width/height set (960x600); offscreen image is loading=lazy and not fetched before scroll (1 image request); offscreen image loads after scrolling; srcset URL served as image/avif",
+      "test": "feature-tests/image-pipeline.spec.ts"
+    },
+    "caching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config.ts `routing.headers` sets `Cache-Control: public, max-age=5` on a loader page (works on the node target; ISR `routing.revalidate`/`export const revalidate` is Cloudflare-only) - https://void.cloud/guide/edge/headers , https://void.cloud/integrations/nodejs-bun-deno",
+      "evidence": "Cache-Control: public, max-age=5; first visit ran the loader; second visit within TTL reused the cached page (same timestamp 2026-11-28T17:53:14.084Z, loader runs 1->1); after TTL a fresh render (2026-11-28T17:53:20.416Z)",
+      "test": "feature-tests/caching.spec.ts"
+    },
+    "route-prefetching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "@void/solid `<Link prefetch=\"hover\">` (also adapter option `prefetch.defaultStrategy`) - https://void.cloud/guide/pages-routing/overview#prefetching , https://void.cloud/reference/api/pages#prefetching",
+      "evidence": "no target request before hover; hover fired 2 request(s) before click: script /assets/target-DGoJGScp.js, fetch /feature-tests/route-prefetching/target [X-VoidPages]; click navigated client-side (0 document requests, 0 data requests after click)",
+      "test": "feature-tests/route-prefetching.spec.ts"
+    },
+    "islands": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Void island page `pages/feature-tests/islands.island.tsx` with `import Counter from './_CounterIsland' with { island: 'load' }`; static component imported without the attribute - https://void.cloud/guide/pages-routing/islands",
+      "evidence": "static component rendered in the HTML; island hydrated and handles clicks (count 1); marker absent from all 11 JS files (/assets/islands-client-DEhxSxHT.js, /assets/preload-helper-DdBB-4Xk.js, /assets/client-CSvd5noe.js, /assets/_CounterIsland-B6tIUawM.js, /assets/_CounterIsland-BCEVfh3W.js, /assets/web-RaVy_dvt.js, /assets/solid-BZ1ADFW1.js, /assets/web-Dr7VK_Fm.js, /assets/solid-B8KyOMRS.js, /assets/runtime-Dh6QVHlB.js, /assets/runtime-CFy057vX.js) and inline scripts; no full-page hydration payload (__VOID_PAGE_DATA__) on the island page",
+      "test": "feature-tests/islands.spec.ts"
+    },
+    "render-modes": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "`output: \"static\"` + `export const prerender = true|false` and `export const ssr = false` in .server.ts files (node target: SSG writes dist/client/*.html at build time, but the Node server re-renders those routes, so hand-written middleware/01.public-files.ts serves the .html; edge prerender is Cloudflare-only) - https://void.cloud/guide/ssg , https://void.cloud/reference/config#output",
+      "evidence": "prerendered HTML in dist/client (rendered at build 2026-11-28T17:53:11.546Z); prerendered route stable across requests (2026-11-28T17:53:11.546Z, 2026-11-28T17:53:11.546Z); SSR route changes per request (2026-11-28T17:53:22.606Z -> 2026-11-28T17:53:22.630Z); ssr=false route: no server HTML for the component, rendered in browser (2026-11-28T17:53:22.723Z)",
+      "test": "feature-tests/render-modes.spec.ts"
+    },
+    "reactivity": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Solid's own fine-grained signals (`createSignal`) in a @void/solid page; the component function runs once - https://void.cloud/guide/pages-routing/overview , https://docs.solidjs.com/concepts/signals",
+      "evidence": "bound text updated to 3 after 3 clicks; component function ran 1 time(s) in the browser (counter shows 1)",
+      "test": "feature-tests/reactivity.spec.ts"
+    },
+    "bundle-analysis": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "rollup-plugin-visualizer (treemap + raw-data) added to vite.config.ts when ANALYZE=1, limited to the client environment; Void documents no analyzer - https://github.com/btd/rollup-plugin-visualizer",
+      "evidence": "ran `ANALYZE=1 vite build` (the production build under test); HTML report 228128 bytes; JSON report lists 103 module parts incl. solid-js",
+      "test": "feature-tests/bundle-analysis.spec.ts"
+    },
+    "third-party-scripts": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "hand-written `<script src defer>` for a local stand-in (public/vendor/fake-third-party.js) emitted through Void head() `script: [{ src, defer }]`; Void has no third-party-script/worker API - https://void.cloud/guide/pages-routing/head",
+      "evidence": "head tag is non-blocking: <script src=\"/vendor/fake-third-party.js\" defer=\"\">; script ran after parsing (document.readyState=interactive); page content rendered; global window.__thirdPartyLoaded set",
+      "test": "feature-tests/third-party-scripts.spec.ts"
+    },
+    "multi-host-deployment": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config.ts `target` (\"node\" | \"bun\" | \"deno\" | \"cloudflare\"), switched via VOID_TARGET; bun built with `bun --bun vite build` - https://void.cloud/reference/config#target , https://void.cloud/integrations/nodejs-bun-deno",
+      "evidence": "node: `vite build` -> dist/ssr/index.js + dist/client (served by the browser specs); 3 targets built | cloudflare: ok (dist/ssr/wrangler.json, dist/ssr/index.js, dist/client/.vite/manifest.json, .cloudflare/output/v1) | bun: ok (dist/ssr/index.js, dist/ssr/app.js, dist/client/.vite/manifest.json) | deno: build failed: const { open, lstatSync, errors } = Deno;",
+      "test": "feature-tests/multi-host-deployment.spec.ts"
+    },
+    "streaming-ssr": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "`defer()` in the page loader (pages/feature-tests/streaming-ssr.server.ts, 2 s delay), Solid reads it as `{ loading, value, error }` - https://void.cloud/guide/pages-routing/loaders#deferred-props",
+      "evidence": "shell with fast data arrived at 14 ms; deferred value arrived later in the same response at 2016 ms (2 chunks, transfer-encoding chunked, done 2016 ms); browser showed the loading state, then the streamed value",
+      "test": "feature-tests/streaming-ssr.spec.ts"
+    },
+    "early-hints": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "hand-written `Link: </vendor/early-hints.css>; rel=preload; as=style` response header via void.config.ts `routing.headers`; Void sends no 103 and no automatic preload Link headers - https://void.cloud/guide/edge/headers",
+      "evidence": "preload Link header: </vendor/early-hints.css>; rel=preload; as=style; preloaded asset /vendor/early-hints.css -> 200 | 103 responses: 0 (none expected from @hono/node-server); default Books page Link header: none",
+      "test": "feature-tests/early-hints.spec.ts"
+    }
+  }
+}
