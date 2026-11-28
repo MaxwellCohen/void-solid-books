@@ -6,6 +6,10 @@ import {
   searchParamsFromUrl,
 } from "@/features/book/book-loaders";
 
+// Reads the query string on every request, so it is never prerendered
+// (void.config.ts sets `output: "static"` for the feature-tests SSG page).
+export const prerender = false;
+
 export type Props = InferProps<typeof loader>;
 
 export const loader = defineHandler(async (c) => {

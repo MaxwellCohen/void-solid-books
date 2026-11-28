@@ -5,7 +5,13 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t
 export default defineConfig({
   // Serve the production build with Node (`node dist/ssr/index.js`) instead of
   // the default Cloudflare Workers target.
-  target: "node",
+  // VOID_TARGET lets the feature tests build the same app for other hosts.
+  target: (process.env.VOID_TARGET as "node" | "cloudflare" | "bun" | "deno" | undefined) ?? "node",
+  // Build-time SSG for pages that opt in with `export const prerender = true`
+  // is only available through `output: "static"` on non-Cloudflare targets.
+  // Pages that need a request stay server-rendered (`prerender = false`, or
+  // dynamic pages without getPrerenderPaths()).
+  output: "static",
   head: {
     title: "Solid Books",
     titleTemplate: "%s · Void Solid Books",
@@ -19,13 +25,17 @@ export default defineConfig({
     ],
     link: [
       { rel: "icon", href: "/favicon.ico" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap",
-      },
     ],
     script: [{ innerHTML: themeScript }],
+  },
+  routing: {
+    headers: {
+      // feature-tests/caching: HTTP caching of a loader-rendered page.
+      "/feature-tests/caching": ["Cache-Control: public, max-age=5"],
+      // feature-tests/early-hints: hand-written preload Link header.
+      "/feature-tests/early-hints": [
+        "Link: </vendor/early-hints.css>; rel=preload; as=style",
+      ],
+    },
   },
 });

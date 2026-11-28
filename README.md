@@ -31,3 +31,10 @@ file other than `.env` exists ("void/env supports one local file: .env"). Copy i
 - `void.config.ts` uses `target: "node"` so the production build runs locally with `node dist/ssr/index.js`.
 - `middleware/01.public-files.ts` serves `public/` files such as `/favicon.ico` first. With the node target,
   the root `pages/[id]` route otherwise matches them and returns 404.
+
+## Feature tests (branch `feature-tests`)
+
+`npm run test:features` builds, serves the production build on port 4342, runs the Playwright specs in
+`feature-tests/` and writes `feature-tests/results.json`. See `feature-tests/README.md`.
+On this branch `void.config.ts` sets `output: "static"` (pages opt out with `prerender = false`), and
+Google Fonts moved from config `head` to `middleware/02.book-fonts.ts` so `/feature-tests` pages skip them.

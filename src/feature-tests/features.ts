@@ -1,0 +1,15 @@
+export const featureIds = [
+  "css-inlining",
+  "font-optimization",
+  "image-pipeline",
+  "caching",
+  "route-prefetching",
+  "islands",
+  "render-modes",
+  "reactivity",
+  "bundle-analysis",
+  "third-party-scripts",
+  "multi-host-deployment",
+  "streaming-ssr",
+  "early-hints",
+] as const;
