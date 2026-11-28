@@ -4,7 +4,7 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t
 
 export default defineConfig({
   // Default Void target: Cloudflare Workers, deployed with `void deploy`.
-  cloudflare: { name: "void-solid-books" },
+  cloudflare: { name: "void-solid-books", workers_dev: true, preview_urls: false },
   worker: { compatibility_date: "2026-11-01", compatibility_flags: ["nodejs_compat"] },
   head: {
     title: "Solid Books",
