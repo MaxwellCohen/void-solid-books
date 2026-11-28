@@ -1,0 +1,35 @@
+{
+  "name": "void-solid-books",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 4340",
+    "build": "vite build",
+    "start": "PORT=${PORT:-4341} node --env-file-if-exists=.env dist/ssr/index.js",
+    "preview": "vite preview --port 4341",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24.22"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@neondatabase/serverless": "^1.2.2",
+    "@void/solid": "^1.12.2",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.19",
+    "solid-js": "^1.9.20",
+    "thumbhash": "^0.1.1",
+    "void": "^1.12.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.65.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}
